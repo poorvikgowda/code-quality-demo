@@ -1,0 +1,26 @@
+#!/bin/sh
+# Husky commit-msg hook
+# Enforces Conventional Commits: type(scope): description
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+PATTERN="^(feat|fix|docs|style|refactor|test|chore|ci|perf|build|revert)(\(.+\))?: .{1,100}$"
+
+if ! echo "$COMMIT_MSG" | grep -qE "$PATTERN"; then
+  echo ""
+  echo "❌ Bad commit message: $COMMIT_MSG"
+  echo ""
+  echo "   Format required:  type(scope): description"
+  echo ""
+  echo "   Types: feat | fix | docs | style | refactor | test | chore | ci"
+  echo ""
+  echo "   Examples:"
+  echo "     feat: add email validator"
+  echo "     fix(math): correct subtract function"
+  echo "     chore: setup eslint and prettier"
+  echo ""
+  exit 1
+fi
+
+echo "✅ Commit message is valid."
